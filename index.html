@@ -3,83 +3,146 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#123c3b">
-    <meta name="description" content="A non-functional research-app interface preview for layout and interaction review. No prediction model or clinical calculations are included.">
+    <meta name="theme-color" content="#6541d9">
+    <meta name="description" content="A UI-only research calculator preview with generic sample controls. No prediction model or clinical calculations are included.">
     <title>Renal Recovery | UI Preview</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./src/styles.css">
     <script type="module" src="./src/app.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="Renal Recovery preview home">
-        <span class="brand-mark" aria-hidden="true">r.</span>
-        <span>RENAL RECOVERY<span class="brand-sub">INTERFACE PREVIEW</span></span>
-      </a>
-      <span class="privacy-badge"><span aria-hidden="true"></span> UI only / No prediction</span>
-    </header>
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">DESIGN REVIEW / NON-FUNCTIONAL PREVIEW</p>
-        <h1 id="page-title">A research interface.<br><span>Ready for your review.</span></h1>
-        <p class="intro-copy">Explore the layout, form controls and interaction flow of a research application. <strong>No prediction model, algorithm or clinical result is included.</strong></p>
-        <div class="scope-note"><span class="scope-label">PLACEHOLDERS ONLY</span> Field names, options and example values are generic design placeholders. They do not describe the actual study inputs. Do not enter real patient information.</div>
-      </section>
-      <div class="workspace">
-        <section class="card inputs-card" aria-labelledby="input-title">
-          <div class="card-heading"><div><p class="eyebrow">01 / FORM PREVIEW</p><h2 id="input-title">Example parameters</h2></div><button id="load-example" class="text-button" type="button">Load example</button></div>
-          <p class="section-description">Try the sample controls below. Required-field checks are for interface verification only, not clinical validation.</p>
-          <form id="preview-form" novalidate autocomplete="off">
-            <div class="field">
-              <label for="category">Example category <span>Placeholder</span></label>
-              <select id="category" name="category" required aria-describedby="category-help"><option value="">Select an option</option><option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option></select>
-              <p id="category-help" class="help">A sample selection control for reviewing the form layout.</p>
-            </div>
-            <div class="field">
-              <label for="score">Example score <span>Placeholder</span></label>
-              <input id="score" name="score" type="number" step="any" placeholder="Enter a sample number" required aria-describedby="score-help">
-              <p id="score-help" class="help">A numeric control with no study-specific interpretation or range.</p>
-            </div>
-            <div class="field">
-              <label for="option">Example binary option <span>Placeholder</span></label>
-              <select id="option" name="option" required><option value="">Select an option</option><option value="no">No</option><option value="yes">Yes</option></select>
-            </div>
-            <div class="field">
-              <label for="measurement">Example measurement <span>Placeholder</span></label>
-              <input id="measurement" name="measurement" type="number" step="any" placeholder="Enter a sample number" required aria-describedby="measurement-help">
-              <p id="measurement-help" class="help">Units and measurement definitions are intentionally omitted.</p>
-            </div>
-            <div class="field">
-              <label for="additional-value">Additional example value <span>Placeholder</span></label>
-              <input id="additional-value" name="additional" type="number" step="any" placeholder="Enter a sample number" required aria-describedby="additional-help">
-              <p id="additional-help" class="help">Use fictitious values only. These controls are not connected to a model.</p>
-            </div>
-            <div id="form-errors" class="error-box" role="alert" hidden></div>
-            <button class="primary-button" type="submit">Verify interface</button>
-            <button class="reset-button" type="reset">Clear all fields</button>
-          </form>
-        </section>
-        <div class="results-column">
-          <section class="card result-card" aria-labelledby="result-title">
-            <p class="eyebrow">02 / OUTPUT PREVIEW</p>
-            <h2 id="result-title">Result area</h2>
-            <div class="empty-result"><span class="empty-value">--<span>%</span></span><p>No estimate is available.<br>This preview does not calculate predictions.</p></div>
-            <p id="preview-status" class="model-status" role="status" aria-live="polite">Ready for interface review. No algorithm is loaded.</p>
-            <p id="stale-notice" class="stale-notice" hidden>Sample inputs have changed. Verify the interface again to update the review state.</p>
-            <div class="result-definition"><h3>Why is there no percentage?</h3><p>This is a design-only build. The result area is a layout placeholder, not a medical output. No real, random, fixed or simulated risk score is generated.</p></div>
-          </section>
-          <section class="research-warning" aria-labelledby="warning-title"><span class="warning-icon" aria-hidden="true">!</span><div><h3 id="warning-title">Not for clinical use</h3><p>This interface must not be used for patient assessment, diagnosis, treatment or research calculations. It is intended only for reviewing the user experience.</p></div></section>
-          <section class="card evidence-card" aria-labelledby="review-title">
-            <p class="eyebrow">03 / REVIEW CHECKLIST</p>
-            <h2 id="review-title">Review the experience.<br>Not the science.</h2>
-            <div class="metrics"><div><strong>Layout</strong><span>Desktop and mobile</span></div><div><strong>Forms</strong><span>Example and reset</span></div><div><strong>States</strong><span>Empty and verified</span></div></div>
-            <p class="help">Check readability, navigation, field spacing, keyboard access and feedback. A successful interface check only confirms that the placeholder form is complete.</p>
-            <details><summary>What is intentionally excluded?</summary><p>No trained parameters, preprocessing rules, model files, inference code, actual predictor names, study performance results, source manuscripts or researcher identities are part of this preview.</p><p>Enabling scientific functionality would require a separate, explicit release decision. There is no hidden algorithm, remote prediction endpoint or switch that activates one.</p></details>
-          </section>
+    <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-kidneys" viewBox="0 0 32 32">
+          <path d="M10 5C5.8 4 2.5 8.7 2.5 14.5c0 4.9 2.1 8 5.3 8 3.1 0 5-2.5 4-5.2-.5-1.3-2-2-2-3.8 0-1.6 1.7-2.4 2-4.1.4-2-.2-3.9-1.8-4.4Z"/>
+          <path d="M22 5c4.2-1 7.5 3.7 7.5 9.5 0 4.9-2.1 8-5.3 8-3.1 0-5-2.5-4-5.2.5-1.3 2-2 2-3.8 0-1.6-1.7-2.4-2-4.1-.4-2 .2-3.9 1.8-4.4Z"/>
+          <path d="M9.8 13.5c4 0 4.2 4.5 4.2 7.5v8m8.2-15.5c-4 0-4.2 4.5-4.2 7.5v8M16 3v9m0-4c-2-4-3-5-5-5m5 5c2-4 3-5 5-5"/>
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9Z"/><path d="M8 11h8m-8 4h8m-8 3h5"/></symbol>
+        <symbol id="icon-toggle" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15.5" cy="12" r="3"/></symbol>
+        <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 2C9 6.7 4 11.6 4 15a8 8 0 0 0 16 0c0-3.4-5-8.3-8-13Z"/><path d="M8 15a4 4 0 0 0 4 4"/></symbol>
+        <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M8 2h8m-6 0v7L4 19a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3L14 9V2M7 16h10m-7-4h4"/></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 14h4v7H3Zm7-5h4v12h-4Zm7-6h4v18h-4Z"/></symbol>
+        <symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 6h10M8 11h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1"/></symbol>
+        <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 1 15.2-4L21 8m0-6v6h-6M21 15A9 9 0 0 1 5.8 19L3 16m0 6v-6h6"/></symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5Z"/><path d="m8 12 3 3 5-6"/></symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
+        <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="header-emblem"><svg class="icon" aria-hidden="true"><use href="#icon-kidneys"/></svg></div>
+        <div class="header-copy">
+          <h1>Renal Recovery Research Calculator</h1>
+          <p>Research application interface <span aria-hidden="true">&middot;</span> Design verification <span aria-hidden="true">&middot;</span> No model included</p>
         </div>
-      </div>
-      <section class="study-reference" aria-labelledby="scope-title"><p class="eyebrow" id="scope-title">PREVIEW SCOPE</p><p>An interface prototype only. The presence of a form or result card does not imply a functioning or validated prediction tool.</p></section>
-    </main>
-    <footer><span>Renal Recovery / UI Preview</span><span>No analytics. No data upload. No input storage.</span></footer>
+        <span class="preview-badge"><span></span> UI PREVIEW</span>
+      </header>
+
+      <main>
+        <p class="preview-notice"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Interface preview only.</strong> All fields are generic placeholders. No clinical prediction is calculated. Do not enter patient information.</span></p>
+
+        <div class="workspace">
+          <section class="panel parameters-panel" aria-labelledby="input-title">
+            <div class="panel-heading">
+              <svg class="icon heading-icon user-icon" aria-hidden="true"><use href="#icon-user"/></svg>
+              <h2 id="input-title">Example Parameters</h2>
+              <button id="load-example" class="example-button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg>Load example</button>
+            </div>
+            <form id="preview-form" novalidate autocomplete="off">
+              <div class="parameter-row">
+                <svg class="icon field-icon" aria-hidden="true"><use href="#icon-kidneys"/></svg>
+                <label for="category">Example<br> category</label>
+                <p class="field-hint" id="category-help">Option A, B or C<br> Sample category</p>
+                <select id="category" name="category" required aria-describedby="category-help"><option value="">Select</option><option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option></select>
+              </div>
+              <div class="parameter-row">
+                <svg class="icon field-icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+                <label for="score">Example<br> score</label>
+                <p class="field-hint" id="score-help">Sample number<br> No clinical scale</p>
+                <input id="score" name="score" type="number" step="any" placeholder="e.g. 8" required aria-describedby="score-help">
+              </div>
+              <div class="parameter-row">
+                <svg class="icon field-icon" aria-hidden="true"><use href="#icon-toggle"/></svg>
+                <label for="option">Example<br> binary option</label>
+                <p class="field-hint" id="option-help">No or Yes<br> Sample selection</p>
+                <select id="option" name="option" required aria-describedby="option-help"><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select>
+              </div>
+              <div class="parameter-row">
+                <svg class="icon field-icon" aria-hidden="true"><use href="#icon-drop"/></svg>
+                <label for="measurement">Example<br> measurement</label>
+                <p class="field-hint" id="measurement-help">Sample value<br> Unit not specified</p>
+                <input id="measurement" name="measurement" type="number" step="any" placeholder="e.g. 12.5" required aria-describedby="measurement-help">
+              </div>
+              <div class="parameter-row">
+                <svg class="icon field-icon" aria-hidden="true"><use href="#icon-flask"/></svg>
+                <label for="additional-value">Additional<br> example value</label>
+                <p class="field-hint" id="additional-help">Sample value<br> Placeholder only</p>
+                <input id="additional-value" name="additional" type="number" step="any" placeholder="e.g. 0.1" required aria-describedby="additional-help">
+              </div>
+              <div id="form-errors" class="error-box" role="alert" hidden></div>
+              <div class="form-actions">
+                <button class="primary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg>Verify interface</button>
+                <button class="reset-button" type="reset" aria-label="Clear all fields"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>Reset</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="results-column">
+            <section class="panel overview-panel" aria-labelledby="overview-title">
+              <div class="panel-heading"><svg class="icon heading-icon chart-icon" aria-hidden="true"><use href="#icon-chart"/></svg><h2 id="overview-title">Parameter Overview</h2><span class="section-badge">LAYOUT ONLY</span></div>
+              <p class="plot-caption">Illustrative scales only. Markers are decorative; values simply mirror the form.</p>
+              <div class="plot-column-heading"><span>Input value</span></div>
+              <div class="plot-rows">
+                <div class="plot-row">
+                  <span class="plot-label">Example category</span>
+                  <div class="sample-axis marker-category" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Option A</span><span>Option B</span><span>Option C</span></div></div>
+                  <output for="category" data-value="category">--</output>
+                </div>
+                <div class="plot-row">
+                  <span class="plot-label">Example score</span>
+                  <div class="sample-axis marker-score" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Min</span><span>Mid</span><span>Max</span></div></div>
+                  <output for="score" data-value="score">--</output>
+                </div>
+                <div class="plot-row">
+                  <span class="plot-label">Example binary option</span>
+                  <div class="sample-axis marker-option" aria-hidden="true"><div class="axis-line"><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>No</span><span>Yes</span></div></div>
+                  <output for="option" data-value="option">--</output>
+                </div>
+                <div class="plot-row">
+                  <span class="plot-label">Example measurement</span>
+                  <div class="sample-axis marker-measurement" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Min</span><span>Mid</span><span>Max</span></div></div>
+                  <output for="measurement" data-value="measurement">--</output>
+                </div>
+                <div class="plot-row">
+                  <span class="plot-label">Additional example value</span>
+                  <div class="sample-axis marker-additional" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Min</span><span>Mid</span><span>Max</span></div></div>
+                  <output for="additional-value" data-value="additional">--</output>
+                </div>
+              </div>
+              <div class="prediction-state"><strong>Prediction</strong><span class="prediction-rule" aria-hidden="true"></span><span class="not-connected"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>Not connected</span></div>
+            </section>
+
+            <section class="panel result-panel" aria-labelledby="result-title">
+              <div class="result-band">
+                <div class="result-value"><h2 id="result-title">Output preview</h2><span class="empty-value">--<span>%</span></span></div>
+                <div class="result-explanation"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><div><h3>Preview only</h3><p>This area is reserved for a future result. No algorithm is included, and no real or simulated risk score is generated.</p></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="panel information-panel" aria-label="Preview information">
+          <div class="information-strip"><div class="information-title"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><h2>Preview Information</h2></div><span class="information-item">UI-only build</span><span class="information-item">Generic example parameters</span><span class="information-item">No model or patient data</span></div>
+          <p id="preview-status" class="preview-status" role="status" aria-live="polite">Ready for interface review. No algorithm is loaded.</p>
+          <p id="stale-notice" class="stale-notice" hidden>Sample inputs have changed. Verify the interface again to update the review state.</p>
+        </section>
+      </main>
+      <footer><span><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Not for clinical use</span><span>No analytics <span aria-hidden="true">&middot;</span> No input uploads <span aria-hidden="true">&middot;</span> No input storage</span></footer>
+    </div>
   </body>
 </html>
