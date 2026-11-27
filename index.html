@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c3b">
+    <meta name="description" content="A non-functional research-app interface preview for layout and interaction review. No prediction model or clinical calculations are included.">
+    <title>Renal Recovery | UI Preview</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Renal Recovery preview home">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span>RENAL RECOVERY<span class="brand-sub">INTERFACE PREVIEW</span></span>
+      </a>
+      <span class="privacy-badge"><span aria-hidden="true"></span> UI only / No prediction</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">DESIGN REVIEW / NON-FUNCTIONAL PREVIEW</p>
+        <h1 id="page-title">A research interface.<br><span>Ready for your review.</span></h1>
+        <p class="intro-copy">Explore the layout, form controls and interaction flow of a research application. <strong>No prediction model, algorithm or clinical result is included.</strong></p>
+        <div class="scope-note"><span class="scope-label">PLACEHOLDERS ONLY</span> Field names, options and example values are generic design placeholders. They do not describe the actual study inputs. Do not enter real patient information.</div>
+      </section>
+      <div class="workspace">
+        <section class="card inputs-card" aria-labelledby="input-title">
+          <div class="card-heading"><div><p class="eyebrow">01 / FORM PREVIEW</p><h2 id="input-title">Example parameters</h2></div><button id="load-example" class="text-button" type="button">Load example</button></div>
+          <p class="section-description">Try the sample controls below. Required-field checks are for interface verification only, not clinical validation.</p>
+          <form id="preview-form" novalidate autocomplete="off">
+            <div class="field">
+              <label for="category">Example category <span>Placeholder</span></label>
+              <select id="category" name="category" required aria-describedby="category-help"><option value="">Select an option</option><option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option></select>
+              <p id="category-help" class="help">A sample selection control for reviewing the form layout.</p>
+            </div>
+            <div class="field">
+              <label for="score">Example score <span>Placeholder</span></label>
+              <input id="score" name="score" type="number" step="any" placeholder="Enter a sample number" required aria-describedby="score-help">
+              <p id="score-help" class="help">A numeric control with no study-specific interpretation or range.</p>
+            </div>
+            <div class="field">
+              <label for="option">Example binary option <span>Placeholder</span></label>
+              <select id="option" name="option" required><option value="">Select an option</option><option value="no">No</option><option value="yes">Yes</option></select>
+            </div>
+            <div class="field">
+              <label for="measurement">Example measurement <span>Placeholder</span></label>
+              <input id="measurement" name="measurement" type="number" step="any" placeholder="Enter a sample number" required aria-describedby="measurement-help">
+              <p id="measurement-help" class="help">Units and measurement definitions are intentionally omitted.</p>
+            </div>
+            <div class="field">
+              <label for="additional-value">Additional example value <span>Placeholder</span></label>
+              <input id="additional-value" name="additional" type="number" step="any" placeholder="Enter a sample number" required aria-describedby="additional-help">
+              <p id="additional-help" class="help">Use fictitious values only. These controls are not connected to a model.</p>
+            </div>
+            <div id="form-errors" class="error-box" role="alert" hidden></div>
+            <button class="primary-button" type="submit">Verify interface</button>
+            <button class="reset-button" type="reset">Clear all fields</button>
+          </form>
+        </section>
+        <div class="results-column">
+          <section class="card result-card" aria-labelledby="result-title">
+            <p class="eyebrow">02 / OUTPUT PREVIEW</p>
+            <h2 id="result-title">Result area</h2>
+            <div class="empty-result"><span class="empty-value">--<span>%</span></span><p>No estimate is available.<br>This preview does not calculate predictions.</p></div>
+            <p id="preview-status" class="model-status" role="status" aria-live="polite">Ready for interface review. No algorithm is loaded.</p>
+            <p id="stale-notice" class="stale-notice" hidden>Sample inputs have changed. Verify the interface again to update the review state.</p>
+            <div class="result-definition"><h3>Why is there no percentage?</h3><p>This is a design-only build. The result area is a layout placeholder, not a medical output. No real, random, fixed or simulated risk score is generated.</p></div>
+          </section>
+          <section class="research-warning" aria-labelledby="warning-title"><span class="warning-icon" aria-hidden="true">!</span><div><h3 id="warning-title">Not for clinical use</h3><p>This interface must not be used for patient assessment, diagnosis, treatment or research calculations. It is intended only for reviewing the user experience.</p></div></section>
+          <section class="card evidence-card" aria-labelledby="review-title">
+            <p class="eyebrow">03 / REVIEW CHECKLIST</p>
+            <h2 id="review-title">Review the experience.<br>Not the science.</h2>
+            <div class="metrics"><div><strong>Layout</strong><span>Desktop and mobile</span></div><div><strong>Forms</strong><span>Example and reset</span></div><div><strong>States</strong><span>Empty and verified</span></div></div>
+            <p class="help">Check readability, navigation, field spacing, keyboard access and feedback. A successful interface check only confirms that the placeholder form is complete.</p>
+            <details><summary>What is intentionally excluded?</summary><p>No trained parameters, preprocessing rules, model files, inference code, actual predictor names, study performance results, source manuscripts or researcher identities are part of this preview.</p><p>Enabling scientific functionality would require a separate, explicit release decision. There is no hidden algorithm, remote prediction endpoint or switch that activates one.</p></details>
+          </section>
+        </div>
+      </div>
+      <section class="study-reference" aria-labelledby="scope-title"><p class="eyebrow" id="scope-title">PREVIEW SCOPE</p><p>An interface prototype only. The presence of a form or result card does not imply a functioning or validated prediction tool.</p></section>
+    </main>
+    <footer><span>Renal Recovery / UI Preview</span><span>No analytics. No data upload. No input storage.</span></footer>
+  </body>
+</html>
