@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6541d9">
-    <meta name="description" content="A browser-based renal outcome calculator for research use only.">
+    <meta name="description" content="A browser-based calculator for the 7-day composite outcome of renal nonrecovery or death.">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>Renal Outcome | Research Calculator</title>
+    <title>GBM Prediction Model</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./src/styles.css?v=23393138bf08">
-    <script type="module" src="./src/app.js?v=23393138bf08"></script>
+    <link rel="stylesheet" href="./src/styles.css?v=11481460b6c2">
+    <script type="module" src="./src/app.js?v=11481460b6c2"></script>
   </head>
   <body>
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,14 +38,14 @@
       <header class="site-header">
         <div class="header-emblem"><svg class="icon" aria-hidden="true"><use href="#icon-kidneys"/></svg></div>
         <div class="header-copy">
-          <h1>Renal Outcome Research Calculator</h1>
-          <p>7-day renal nonrecovery <span aria-hidden="true">&middot;</span> Local calculation <span aria-hidden="true">&middot;</span> Research use only</p>
+          <h1>GBM Prediction Model</h1>
+          <p>SIC-AKI <span aria-hidden="true">&middot;</span> 7-day composite outcome of renal nonrecovery or death</p>
         </div>
-        <span class="preview-badge"><span></span> RESEARCH ONLY</span>
+        <span class="preview-badge"><span></span> Research use only</span>
       </header>
 
       <main>
-        <p class="preview-notice"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Research use only.</strong> For adults with AKI diagnosed on the day of sepsis-induced coagulopathy diagnosis, excluding end-stage renal disease or dialysis dependence. Use measurements from day 0 through the first 24 hours after AKI diagnosis.</span></p>
+        <p class="preview-notice"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Prediction at 24 hours after AKI diagnosis.</strong><br> For adults with AKI diagnosed on the same day as sepsis-induced coagulopathy who remain alive at 24 hours. Patients with pre-existing end-stage renal disease or chronic dialysis dependence are excluded.</span></p>
 
         <div class="workspace">
           <section class="panel parameters-panel" aria-labelledby="input-title">
@@ -58,40 +58,43 @@
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-kidneys"/></svg>
                 <label for="category">AKI stage<br> (KDIGO)</label>
-                <p class="field-hint" id="category-help">Stage 1, 2 or 3<br> Early assessment</p>
+                <p class="field-hint" id="category-help">At AKI diagnosis<br> Stage 1, 2 or 3</p>
                 <select id="category" name="category" required aria-describedby="category-help"><option value="">Select</option><option value="1">Stage 1</option><option value="2">Stage 2</option><option value="3">Stage 3</option></select>
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
                 <label for="score">Nonrenal<br> SOFA score</label>
-                <p class="field-hint" id="score-help">Range: 0-20<br> Exclude renal score</p>
+                <p class="field-hint" id="score-help">Worst score in the first 24 h<br> 0&ndash;20; renal component excluded</p>
                 <input id="score" name="score" type="number" min="0" max="20" step="any" placeholder="e.g. 7" required aria-describedby="score-help">
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-toggle"/></svg>
-                <label for="option">Mechanical<br> ventilation</label>
-                <p class="field-hint" id="option-help">No or Yes<br> First 24 hours</p>
+                <label for="option">Invasive Mechanical<br> ventilation</label>
+                <p class="field-hint" id="option-help">Any use in the first 24 h<br> No / Yes</p>
                 <select id="option" name="option" required aria-describedby="option-help"><option value="">Select</option><option value="0">No</option><option value="1">Yes</option></select>
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-drop"/></svg>
                 <label for="measurement">Red cell distribution<br> width (RDW)</label>
-                <p class="field-hint" id="measurement-help">Percent (%)<br> Not RDW-SD in fL</p>
+                <p class="field-hint" id="measurement-help">Maximum in the first 24 h<br> %</p>
                 <input id="measurement" name="measurement" type="number" min="0" step="any" placeholder="e.g. 15.8" required aria-describedby="measurement-help">
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-flask"/></svg>
                 <label for="additional-value">Relative creatinine<br> change</label>
-                <p class="field-hint" id="additional-help">20% rise = 0.20<br> Greater than -1</p>
+                <p class="field-hint" id="additional-help">From AKI diagnosis to 24 h<br> 20% increase = 0.20</p>
                 <input id="additional-value" name="additional" type="number" min="-1" step="any" placeholder="e.g. 0.20" required aria-describedby="additional-help">
               </div>
               <details class="input-guide">
                 <summary>Input definitions and creatinine helper</summary>
-                <p>Nonrenal SOFA is the sum of respiratory, coagulation, liver, cardiovascular and central nervous system scores. Exclude the renal component. RDW is a percentage: enter 15.8, not 0.158.</p>
-                <p>Relative creatinine change = (Scr at 24 h - Scr on day 0) / Scr on day 0. Day 0 is the day of AKI diagnosis, <strong>not the pre-AKI baseline</strong>. A 10% decrease is -0.10. Use the same unit for both measurements (mg/dL or &micro;mol/L).</p>
+                <p>All time windows are measured from AKI diagnosis.</p>
+                <p>Nonrenal SOFA: Enter the worst nonrenal SOFA score during the first 24 hours after AKI diagnosis. The score includes the respiratory, coagulation, hepatic, cardiovascular, and central nervous system components, with the renal component excluded.</p>
+                <p>RDW: Enter the highest RDW value during the first 24 hours after AKI diagnosis, expressed as a percentage. For example, enter 15.8 for an RDW of 15.8%.</p>
+                <p>Relative creatinine change: (SCr at 24 h &minus; SCr at AKI diagnosis) / SCr at AKI diagnosis</p>
+                <p>The denominator is the serum creatinine value at AKI diagnosis, rather than the pre-AKI baseline value. A 20% increase is entered as 0.20, and a 10% decrease as &minus;0.10. Use the same units for both measurements: mg/dL or &micro;mol/L.</p>
                 <div class="helper-grid">
-                  <div><label for="scr-day0">Scr on day 0</label><input id="scr-day0" type="number" min="0" step="any" placeholder="e.g. 1.5"></div>
-                  <div><label for="scr-24h">Scr at 24 h</label><input id="scr-24h" type="number" min="0" step="any" placeholder="e.g. 1.8"></div>
+                  <div><label for="scr-day0">SCr at AKI diagnosis</label><input id="scr-day0" type="number" min="0" step="any" placeholder="e.g. 1.5"></div>
+                  <div><label for="scr-24h">SCr at 24 h</label><input id="scr-24h" type="number" min="0" step="any" placeholder="e.g. 1.8"></div>
                 </div>
                 <button id="apply-creatinine" class="helper-button" type="button">Use calculated change</button>
                 <p id="helper-message" role="status"></p>
@@ -111,28 +114,28 @@
               <div class="plot-column-heading"><span>Input value</span></div>
               <div class="plot-rows">
                 <div class="plot-row">
-                  <span class="plot-label">AKI stage</span>
-                  <span class="summary-detail">KDIGO classification</span>
+                  <span class="plot-label">AKI stage (KDIGO)</span>
+                  <span class="summary-detail">At AKI diagnosis / Stage 1, 2 or 3</span>
                   <output for="category" data-value="category">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Nonrenal SOFA</span>
-                  <span class="summary-detail">0-20 points</span>
+                  <span class="plot-label">Nonrenal SOFA score</span>
+                  <span class="summary-detail">Worst score in the first 24 h / 0&ndash;20; renal component excluded</span>
                   <output for="score" data-value="score">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Mechanical ventilation</span>
-                  <span class="summary-detail">First 24 hours</span>
+                  <span class="plot-label">Invasive Mechanical ventilation</span>
+                  <span class="summary-detail">Any use in the first 24 h / No / Yes</span>
                   <output for="option" data-value="option">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">RDW</span>
-                  <span class="summary-detail">Percent (%)</span>
+                  <span class="plot-label">Red cell distribution width (RDW)</span>
+                  <span class="summary-detail">Maximum in the first 24 h / %</span>
                   <output for="measurement" data-value="measurement">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Creatinine change</span>
-                  <span class="summary-detail">Relative change, not percent</span>
+                  <span class="plot-label">Relative creatinine change</span>
+                  <span class="summary-detail">From AKI diagnosis to 24 h / 20% increase = 0.20</span>
                   <output for="additional-value" data-value="additional">--</output>
                 </div>
               </div>
@@ -142,14 +145,14 @@
             <section class="panel result-panel" aria-labelledby="result-title">
               <div class="result-band">
                 <div class="result-value"><h2 id="result-title">Predicted probability</h2><span class="empty-value"><span id="result-number">--</span><span>%</span></span></div>
-                <div class="result-explanation"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><div><h3>7-day renal nonrecovery</h3><p id="result-summary" role="status" aria-live="polite">Enter all five parameters to calculate a research estimate.</p></div></div>
+                <div class="result-explanation"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><div><h3>7-day renal nonrecovery or death</h3><p id="result-summary" role="status" aria-live="polite">Enter all five parameters to calculate an estimate.</p><p class="result-timing">Risk estimated at 24 hours after AKI diagnosis for the 7-day composite outcome of renal nonrecovery or death.</p></div></div>
               </div>
             </section>
           </div>
         </div>
 
         <section class="panel information-panel" aria-label="Research information">
-          <div class="information-strip"><div class="information-title"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><h2>Research Information</h2></div><span class="information-item">Adult population</span><span class="information-item">First 24-hour inputs</span><span class="information-item">7-day outcome</span></div>
+          <div class="information-strip"><div class="information-title"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><h2>Research Information</h2></div><span class="information-item">Adults alive at 24 h</span><span class="information-item">Prediction at 24 h</span><span class="information-item">7-day composite outcome</span></div>
           <p id="preview-status" class="preview-status" role="status" aria-live="polite">Ready. Calculations run on your device; no inputs are uploaded or stored.</p>
           <p id="stale-notice" class="stale-notice" role="status" hidden>Inputs have changed. The displayed estimate is out of date. Calculate again before using it.</p>
           <details class="research-guide">
