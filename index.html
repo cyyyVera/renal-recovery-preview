@@ -4,11 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6541d9">
-    <meta name="description" content="A UI-only research calculator preview with generic sample controls. No prediction model or clinical calculations are included.">
-    <title>Renal Recovery | UI Preview</title>
+    <meta name="description" content="A browser-based renal outcome calculator for research use only.">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Renal Outcome | Research Calculator</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./src/styles.css">
-    <script type="module" src="./src/app.js"></script>
+    <link rel="stylesheet" href="./src/styles.css?v=23393138bf08">
+    <script type="module" src="./src/app.js?v=23393138bf08"></script>
   </head>
   <body>
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,56 +38,67 @@
       <header class="site-header">
         <div class="header-emblem"><svg class="icon" aria-hidden="true"><use href="#icon-kidneys"/></svg></div>
         <div class="header-copy">
-          <h1>Renal Recovery Research Calculator</h1>
-          <p>Research application interface <span aria-hidden="true">&middot;</span> Design verification <span aria-hidden="true">&middot;</span> No model included</p>
+          <h1>Renal Outcome Research Calculator</h1>
+          <p>7-day renal nonrecovery <span aria-hidden="true">&middot;</span> Local calculation <span aria-hidden="true">&middot;</span> Research use only</p>
         </div>
-        <span class="preview-badge"><span></span> UI PREVIEW</span>
+        <span class="preview-badge"><span></span> RESEARCH ONLY</span>
       </header>
 
       <main>
-        <p class="preview-notice"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Interface preview only.</strong> All fields are generic placeholders. No clinical prediction is calculated. Do not enter patient information.</span></p>
+        <p class="preview-notice"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><strong>Research use only.</strong> For adults with AKI diagnosed on the day of sepsis-induced coagulopathy diagnosis, excluding end-stage renal disease or dialysis dependence. Use measurements from day 0 through the first 24 hours after AKI diagnosis.</span></p>
 
         <div class="workspace">
           <section class="panel parameters-panel" aria-labelledby="input-title">
             <div class="panel-heading">
               <svg class="icon heading-icon user-icon" aria-hidden="true"><use href="#icon-user"/></svg>
-              <h2 id="input-title">Example Parameters</h2>
+              <h2 id="input-title">Patient Parameters</h2>
               <button id="load-example" class="example-button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg>Load example</button>
             </div>
             <form id="preview-form" novalidate autocomplete="off">
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-kidneys"/></svg>
-                <label for="category">Example<br> category</label>
-                <p class="field-hint" id="category-help">Option A, B or C<br> Sample category</p>
-                <select id="category" name="category" required aria-describedby="category-help"><option value="">Select</option><option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option></select>
+                <label for="category">AKI stage<br> (KDIGO)</label>
+                <p class="field-hint" id="category-help">Stage 1, 2 or 3<br> Early assessment</p>
+                <select id="category" name="category" required aria-describedby="category-help"><option value="">Select</option><option value="1">Stage 1</option><option value="2">Stage 2</option><option value="3">Stage 3</option></select>
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
-                <label for="score">Example<br> score</label>
-                <p class="field-hint" id="score-help">Sample number<br> No clinical scale</p>
-                <input id="score" name="score" type="number" step="any" placeholder="e.g. 8" required aria-describedby="score-help">
+                <label for="score">Nonrenal<br> SOFA score</label>
+                <p class="field-hint" id="score-help">Range: 0-20<br> Exclude renal score</p>
+                <input id="score" name="score" type="number" min="0" max="20" step="any" placeholder="e.g. 7" required aria-describedby="score-help">
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-toggle"/></svg>
-                <label for="option">Example<br> binary option</label>
-                <p class="field-hint" id="option-help">No or Yes<br> Sample selection</p>
-                <select id="option" name="option" required aria-describedby="option-help"><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select>
+                <label for="option">Mechanical<br> ventilation</label>
+                <p class="field-hint" id="option-help">No or Yes<br> First 24 hours</p>
+                <select id="option" name="option" required aria-describedby="option-help"><option value="">Select</option><option value="0">No</option><option value="1">Yes</option></select>
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-drop"/></svg>
-                <label for="measurement">Example<br> measurement</label>
-                <p class="field-hint" id="measurement-help">Sample value<br> Unit not specified</p>
-                <input id="measurement" name="measurement" type="number" step="any" placeholder="e.g. 12.5" required aria-describedby="measurement-help">
+                <label for="measurement">Red cell distribution<br> width (RDW)</label>
+                <p class="field-hint" id="measurement-help">Percent (%)<br> Not RDW-SD in fL</p>
+                <input id="measurement" name="measurement" type="number" min="0" step="any" placeholder="e.g. 15.8" required aria-describedby="measurement-help">
               </div>
               <div class="parameter-row">
                 <svg class="icon field-icon" aria-hidden="true"><use href="#icon-flask"/></svg>
-                <label for="additional-value">Additional<br> example value</label>
-                <p class="field-hint" id="additional-help">Sample value<br> Placeholder only</p>
-                <input id="additional-value" name="additional" type="number" step="any" placeholder="e.g. 0.1" required aria-describedby="additional-help">
+                <label for="additional-value">Relative creatinine<br> change</label>
+                <p class="field-hint" id="additional-help">20% rise = 0.20<br> Greater than -1</p>
+                <input id="additional-value" name="additional" type="number" min="-1" step="any" placeholder="e.g. 0.20" required aria-describedby="additional-help">
               </div>
+              <details class="input-guide">
+                <summary>Input definitions and creatinine helper</summary>
+                <p>Nonrenal SOFA is the sum of respiratory, coagulation, liver, cardiovascular and central nervous system scores. Exclude the renal component. RDW is a percentage: enter 15.8, not 0.158.</p>
+                <p>Relative creatinine change = (Scr at 24 h - Scr on day 0) / Scr on day 0. Day 0 is the day of AKI diagnosis, <strong>not the pre-AKI baseline</strong>. A 10% decrease is -0.10. Use the same unit for both measurements (mg/dL or &micro;mol/L).</p>
+                <div class="helper-grid">
+                  <div><label for="scr-day0">Scr on day 0</label><input id="scr-day0" type="number" min="0" step="any" placeholder="e.g. 1.5"></div>
+                  <div><label for="scr-24h">Scr at 24 h</label><input id="scr-24h" type="number" min="0" step="any" placeholder="e.g. 1.8"></div>
+                </div>
+                <button id="apply-creatinine" class="helper-button" type="button">Use calculated change</button>
+                <p id="helper-message" role="status"></p>
+              </details>
               <div id="form-errors" class="error-box" role="alert" hidden></div>
               <div class="form-actions">
-                <button class="primary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg>Verify interface</button>
+                <button class="primary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg>Calculate probability</button>
                 <button class="reset-button" type="reset" aria-label="Clear all fields"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>Reset</button>
               </div>
             </form>
@@ -94,52 +106,57 @@
 
           <div class="results-column">
             <section class="panel overview-panel" aria-labelledby="overview-title">
-              <div class="panel-heading"><svg class="icon heading-icon chart-icon" aria-hidden="true"><use href="#icon-chart"/></svg><h2 id="overview-title">Parameter Overview</h2><span class="section-badge">LAYOUT ONLY</span></div>
-              <p class="plot-caption">Illustrative scales only. Markers are decorative; values simply mirror the form.</p>
+              <div class="panel-heading"><svg class="icon heading-icon chart-icon" aria-hidden="true"><use href="#icon-chart"/></svg><h2 id="overview-title">Parameter Overview</h2><span class="section-badge">INPUT SUMMARY</span></div>
+              <p class="plot-caption">Your current inputs. This summary does not represent points or individual feature contributions.</p>
               <div class="plot-column-heading"><span>Input value</span></div>
               <div class="plot-rows">
                 <div class="plot-row">
-                  <span class="plot-label">Example category</span>
-                  <div class="sample-axis marker-category" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Option A</span><span>Option B</span><span>Option C</span></div></div>
+                  <span class="plot-label">AKI stage</span>
+                  <span class="summary-detail">KDIGO classification</span>
                   <output for="category" data-value="category">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Example score</span>
-                  <div class="sample-axis marker-score" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Min</span><span>Mid</span><span>Max</span></div></div>
+                  <span class="plot-label">Nonrenal SOFA</span>
+                  <span class="summary-detail">0-20 points</span>
                   <output for="score" data-value="score">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Example binary option</span>
-                  <div class="sample-axis marker-option" aria-hidden="true"><div class="axis-line"><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>No</span><span>Yes</span></div></div>
+                  <span class="plot-label">Mechanical ventilation</span>
+                  <span class="summary-detail">First 24 hours</span>
                   <output for="option" data-value="option">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Example measurement</span>
-                  <div class="sample-axis marker-measurement" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Min</span><span>Mid</span><span>Max</span></div></div>
+                  <span class="plot-label">RDW</span>
+                  <span class="summary-detail">Percent (%)</span>
                   <output for="measurement" data-value="measurement">--</output>
                 </div>
                 <div class="plot-row">
-                  <span class="plot-label">Additional example value</span>
-                  <div class="sample-axis marker-additional" aria-hidden="true"><div class="axis-line"><i></i><i></i><i></i><b class="axis-marker"></b></div><div class="axis-labels"><span>Min</span><span>Mid</span><span>Max</span></div></div>
+                  <span class="plot-label">Creatinine change</span>
+                  <span class="summary-detail">Relative change, not percent</span>
                   <output for="additional-value" data-value="additional">--</output>
                 </div>
               </div>
-              <div class="prediction-state"><strong>Prediction</strong><span class="prediction-rule" aria-hidden="true"></span><span class="not-connected"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>Not connected</span></div>
+              <div class="prediction-state"><strong>Computation</strong><span class="prediction-rule" aria-hidden="true"></span><span class="not-connected"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>On your device</span></div>
             </section>
 
             <section class="panel result-panel" aria-labelledby="result-title">
               <div class="result-band">
-                <div class="result-value"><h2 id="result-title">Output preview</h2><span class="empty-value">--<span>%</span></span></div>
-                <div class="result-explanation"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><div><h3>Preview only</h3><p>This area is reserved for a future result. No algorithm is included, and no real or simulated risk score is generated.</p></div></div>
+                <div class="result-value"><h2 id="result-title">Predicted probability</h2><span class="empty-value"><span id="result-number">--</span><span>%</span></span></div>
+                <div class="result-explanation"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><div><h3>7-day renal nonrecovery</h3><p id="result-summary" role="status" aria-live="polite">Enter all five parameters to calculate a research estimate.</p></div></div>
               </div>
             </section>
           </div>
         </div>
 
-        <section class="panel information-panel" aria-label="Preview information">
-          <div class="information-strip"><div class="information-title"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><h2>Preview Information</h2></div><span class="information-item">UI-only build</span><span class="information-item">Generic example parameters</span><span class="information-item">No model or patient data</span></div>
-          <p id="preview-status" class="preview-status" role="status" aria-live="polite">Ready for interface review. No algorithm is loaded.</p>
-          <p id="stale-notice" class="stale-notice" hidden>Sample inputs have changed. Verify the interface again to update the review state.</p>
+        <section class="panel information-panel" aria-label="Research information">
+          <div class="information-strip"><div class="information-title"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><h2>Research Information</h2></div><span class="information-item">Adult population</span><span class="information-item">First 24-hour inputs</span><span class="information-item">7-day outcome</span></div>
+          <p id="preview-status" class="preview-status" role="status" aria-live="polite">Ready. Calculations run on your device; no inputs are uploaded or stored.</p>
+          <p id="stale-notice" class="stale-notice" role="status" hidden>Inputs have changed. The displayed estimate is out of date. Calculate again before using it.</p>
+          <details class="research-guide">
+            <summary>Outcome definition and limitations</summary>
+            <p><strong>Composite outcome:</strong> death within 7 days, ongoing renal replacement therapy on day 7, or serum creatinine greater than 1.5 times the pre-AKI baseline on day 7 after AKI onset. For patients discharged alive earlier without renal replacement therapy, the last pre-discharge creatinine was used.</p>
+            <p>This retrospective research model is not a medical device, diagnosis or treatment recommendation. Prospective multicenter validation is required before broader clinical use. No individual confidence interval or clinical risk category is supplied. Extreme values and use outside the eligible population may be unreliable. Repeated measurements must be selected according to the research protocol.</p>
+          </details>
         </section>
       </main>
       <footer><span><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Not for clinical use</span><span>No analytics <span aria-hidden="true">&middot;</span> No input uploads <span aria-hidden="true">&middot;</span> No input storage</span></footer>
